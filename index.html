@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no">
+<title>Magnet Hand</title>
+<style>
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#141c36;touch-action:none;-webkit-user-select:none;user-select:none}
+#unity-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;background:#141c36;outline:none;touch-action:none}
+#loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#e8f1ff;font:800 22px system-ui,"Segoe UI",Arial,sans-serif;letter-spacing:.02em}
+#bar{width:min(260px,60vw);height:10px;background:#0b0f1c;border-radius:5px;overflow:hidden}
+#fill{height:100%;width:0;background:#5dff9e;transition:width .15s}
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="loading"><div>MAGNET HAND</div><div id="bar"><div id="fill"></div></div></div>
+<script src="WebGL.loader.js"></script>
+<script>
+  var canvas = document.querySelector("#unity-canvas");
+  canvas.addEventListener("pointerdown", function () { canvas.focus(); });
+  createUnityInstance(canvas, {
+    dataUrl: "WebGL.data.unityweb",
+    frameworkUrl: "WebGL.framework.js.unityweb",
+    codeUrl: "WebGL.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "Jokhio Interactive",
+    productName: "Magnet Hand",
+    productVersion: "1.0",
+    matchWebGLToCanvasSize: true,
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+  }, function (p) {
+    document.getElementById("fill").style.width = (p * 100) + "%";
+  }).then(function () {
+    var l = document.getElementById("loading"); if (l) l.remove();
+    canvas.focus();
+  }).catch(function (m) {
+    document.getElementById("loading").textContent = m;
+  });
+</script>
+</body>
+</html>
